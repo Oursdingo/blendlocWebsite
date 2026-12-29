@@ -6,7 +6,7 @@ export const NAV = [
   {
     to: '/services',
     label: 'Services',
-    children: SERVICES.map((s) => ({ to: `/services#${s.id}`, label: s.name })),
+    children: SERVICES.map((s) => ({ to: `/services#${s.id}`, label: s.label })),
   },
   { to: '/realisations', label: 'Réalisations' },
   { to: '/a-propos', label: 'À propos' },

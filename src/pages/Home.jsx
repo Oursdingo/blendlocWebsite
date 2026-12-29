@@ -5,11 +5,12 @@
 import React from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Link, usePageTitle } from '../lib/router.jsx';
-import { SLIDES, CHIFFRES } from '../data/accueil.js';
+import { SLIDES, CHIFFRES, PRESENTATION } from '../data/accueil.js';
 import { SERVICES } from '../data/services.js';
 import { DOMAINES } from '../data/domaines.js';
 import { PROJETS } from '../data/projets.js';
 import { Demarche } from '../components/Demarche.jsx';
+import { Invitation } from '../components/Invitation.jsx';
 import { ProjetCard } from '../components/ProjetCard.jsx';
 
 const SLIDE_DELAY_MS = 7000;
@@ -48,7 +49,7 @@ function Carousel() {
     <section
       className="hero"
       aria-roledescription="carrousel"
-      aria-label="Nos quatre métiers"
+      aria-label="Blendbloc en quatre images"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onFocus={() => setFocused(true)}
@@ -99,28 +100,87 @@ function Carousel() {
   );
 }
 
-// Quatre panneaux accolés, sans ombre ni arrondi, remontés sur la photo ; un filet s'allonge au survol.
+// Nos six métiers en onglets : un seul affiché à la fois, en grand.
 function Metiers() {
+  const [index, setIndex] = React.useState(0);
+  const tabs = React.useRef([]);
+
+  // Flèches, Début et Fin au clavier, comme pour tout groupe d'onglets.
+  const onKeyDown = (event) => {
+    const last = SERVICES.length - 1;
+    const next = {
+      ArrowRight: index === last ? 0 : index + 1,
+      ArrowLeft: index === 0 ? last : index - 1,
+      Home: 0,
+      End: last,
+    }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    setIndex(next);
+    tabs.current[next]?.focus();
+  };
+
   return (
-    <section className="metiers" aria-labelledby="metiers-titre">
-      <h2 id="metiers-titre" className="sr-only">Nos quatre pôles</h2>
+    <section className="section metiers" aria-labelledby="metiers-titre" data-intro-rest>
       <div className="container">
-        <ul className="metiers-grid" data-hero-item>
-          {SERVICES.map((s) => (
-            <li key={s.id} className="metier">
+        <h2 id="metiers-titre" className="h2">Nos métiers</h2>
+        <div className="filters metiers-tabs" role="tablist" aria-labelledby="metiers-titre" onKeyDown={onKeyDown}>
+          {SERVICES.map((s, i) => (
+            <button
+              key={s.id}
+              ref={(node) => { tabs.current[i] = node; }}
+              type="button"
+              role="tab"
+              id={`onglet-${s.id}`}
+              aria-controls={`metier-${s.id}`}
+              aria-selected={i === index}
+              tabIndex={i === index ? 0 : -1}
+              className={`filter${i === index ? ' is-active' : ''}`}
+              onClick={() => setIndex(i)}
+            >
+              {s.label}
+            </button>
+          ))}
+        </div>
+        {/* Les panneaux sont superposés : la page ne saute pas quand on change d'onglet. */}
+        <div className="metiers-panels">
+          {SERVICES.map((s, i) => (
+            <div
+              key={s.id}
+              role="tabpanel"
+              id={`metier-${s.id}`}
+              aria-labelledby={`onglet-${s.id}`}
+              className={`metier${i === index ? ' is-active' : ''}`}
+            >
               <div className="metier-img">
-                <img src={s.image} alt="" style={s.thumbFocus ? { objectPosition: s.thumbFocus } : undefined} />
+                <img src={s.image} alt={s.alt} style={s.focus ? { objectPosition: s.focus } : undefined} />
               </div>
               <div className="metier-body">
-                <h3 className="metier-title">
-                  <Link to={`/services#${s.id}`} className="stretched">{s.name}</Link>
-                </h3>
-                <p>{s.short}</p>
-                <span className="metier-rule" aria-hidden="true" />
+                <h3 className="metier-title">{s.name}</h3>
+                <p className="lead">{s.intro}</p>
+                <ul className="ticks ticks--single">
+                  {s.offers.map((o) => <li key={o.title}>{o.title}</li>)}
+                </ul>
+                <Link to={`/services#${s.id}`} className="link">Découvrir ce métier</Link>
               </div>
-            </li>
+            </div>
           ))}
-        </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// Qui nous sommes, en deux paragraphes.
+function Presentation() {
+  return (
+    <section className="section presentation" aria-labelledby="presentation-titre">
+      <div className="container presentation-in">
+        <h2 id="presentation-titre" className="h2">{PRESENTATION.title}</h2>
+        <div className="presentation-text">
+          {PRESENTATION.paragraphs.map((p) => <p key={p} className="lead">{p}</p>)}
+          <Link to="/services" className="link">Découvrir nos six métiers</Link>
+        </div>
       </div>
     </section>
   );
@@ -200,10 +260,12 @@ export default function Home() {
       <Carousel />
       <Metiers />
       <div data-intro-rest>
+        <Presentation />
         <Demarche image="/assets/photos/aboutUs.jpeg" alt="L'équipe Blendbloc" focus="50% 22%" />
         <Chiffres />
         <Domaines />
         <ProjetsAccueil />
+        <Invitation />
       </div>
     </>
   );

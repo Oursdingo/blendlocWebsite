@@ -25,7 +25,7 @@ export default function Realisations() {
   return (
     <>
       <PageBanner title="Nos réalisations" image="/assets/photos/marketing.jpeg" focus="50% 40%">
-        Tournois, activations, cérémonies et campagnes menés sur le terrain et en ligne.
+        Des projets menés sur le terrain et en ligne, avec le même soin du premier au dernier jour.
       </PageBanner>
 
       <div data-intro-rest>

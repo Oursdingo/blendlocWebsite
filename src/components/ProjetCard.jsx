@@ -2,10 +2,8 @@
 // nom, métier, une phrase et « Voir le projet ». Toute la carte est cliquable.
 import React from 'react';
 import { Link } from '../lib/router.jsx';
-import { SERVICES_BY_ID } from '../data/services.js';
 
 export function ProjetCard({ projet, size = 'md', as: Heading = 'h3' }) {
-  const service = SERVICES_BY_ID[projet.service];
   return (
     <article className={`projet projet--${size}`}>
       <div className="projet-media">
@@ -21,7 +19,7 @@ export function ProjetCard({ projet, size = 'md', as: Heading = 'h3' }) {
       <Heading className="projet-title">
         <Link to={`/realisations/${projet.slug}`} className="stretched">{projet.title}</Link>
       </Heading>
-      <p className="projet-meta">{service?.name}</p>
+      <p className="projet-meta">{projet.type}</p>
       <p className="projet-text">{projet.summary}</p>
       <span className="projet-more" aria-hidden="true">Voir le projet</span>
     </article>

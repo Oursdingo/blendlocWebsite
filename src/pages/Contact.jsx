@@ -7,13 +7,11 @@ import { useQueryParam, usePageTitle } from '../lib/router.jsx';
 import { PageBanner } from '../components/PageBanner.jsx';
 import { ContactBand } from '../components/ContactBand.jsx';
 import { CONTACT } from '../data/contact.js';
+import { SERVICES } from '../data/services.js';
 
 const BESOINS = [
   { id: 'devis', label: 'Demande de devis' },
-  { id: 'marketing', label: 'Marketing et acquisition' },
-  { id: 'digital', label: 'Digital et technologie' },
-  { id: 'evenementiel', label: 'Événementiel' },
-  { id: 'branding', label: 'Branding et contenu' },
+  ...SERVICES.map((s) => ({ id: s.id, label: s.label })),
   { id: 'autre', label: 'Autre demande' },
 ];
 const validBesoin = (id) => (BESOINS.some((b) => b.id === id) ? id : 'devis');
@@ -46,7 +44,7 @@ export default function Contact() {
   return (
     <>
       <PageBanner title="Contact" image="/assets/photos/digital.jpeg" focus="50% 35%">
-        Un événement, une campagne, un site à lancer ? Parlons de votre projet.
+        Dites-nous où vous voulez aller. Nous vous dirons comment nous pouvons vous y aider.
       </PageBanner>
 
       <div data-intro-rest>

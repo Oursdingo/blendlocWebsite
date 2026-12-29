@@ -30,7 +30,7 @@ export function Footer() {
             </Link>
             <p>
               Agence marketing et événementielle à Ouagadougou. Nous aidons les marques et les
-              institutions à attirer, engager et convertir leurs publics.
+              institutions à se faire connaître, à se faire aimer et à se faire choisir.
             </p>
           </div>
 
@@ -44,7 +44,7 @@ export function Footer() {
           <nav aria-labelledby="footer-services">
             <h2 id="footer-services" className="footer-title">Services</h2>
             <ul className="footer-links">
-              {SERVICES.map((s) => <li key={s.id}><Link to={`/services#${s.id}`}>{s.name}</Link></li>)}
+              {SERVICES.map((s) => <li key={s.id}><Link to={`/services#${s.id}`}>{s.label}</Link></li>)}
             </ul>
           </nav>
 

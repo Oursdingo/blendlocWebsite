@@ -2,58 +2,73 @@
 // Contenus de l'accueil : carrousel, démarche, chiffres.
 // =============================================
 
-// Quatre diapositives, une par grand métier, sur de vraies photos de l'agence.
+// Quatre diapositives : la promesse de l'agence, puis trois de ses métiers.
 export const SLIDES = [
   {
-    id: 'evenementiel',
-    title: 'Des événements dont votre public se souvient.',
-    text: "Tournois, cérémonies et activations : nous organisons tout, de l'idée à la dernière lumière éteinte.",
-    image: '/assets/photos/landing_photo.jpeg',
-    focus: '50% 30%',
+    id: 'promesse',
+    title: 'Faites-vous connaître. Faites-vous choisir.',
+    text: "Événements, image, publicité et outils numériques : une seule équipe, à Ouagadougou, pour faire grandir votre marque.",
+    image: '/assets/illustrations/equipe.webp',
+    focus: '76% 40%',
     secondary: { to: '/realisations', label: 'Voir nos réalisations' },
   },
   {
-    id: 'marketing',
-    title: 'Les bonnes personnes, au bon moment.',
-    text: 'Stratégies de croissance, campagnes et réseaux sociaux pour attirer votre public et le garder.',
-    image: '/assets/photos/marketing.jpeg',
-    focus: '50% 40%',
-    secondary: { to: '/services#marketing', label: 'Découvrir ce pôle' },
-  },
-  {
-    id: 'digital',
-    title: 'Des outils digitaux qui servent vos objectifs.',
-    text: 'Sites web, applications et automatisations, pensés pour être simples à utiliser.',
-    image: '/assets/photos/digital.jpeg',
-    focus: '50% 35%',
-    secondary: { to: '/services#digital', label: 'Découvrir ce pôle' },
+    id: 'presence-digitale',
+    title: 'Votre public est déjà en ligne. Allons lui parler.',
+    text: 'Réseaux sociaux, contenus et site web : nous animons votre présence pour que l\'on vous suive, et que l\'on vous appelle.',
+    image: '/assets/illustrations/presence-digitale.webp',
+    focus: '50% 30%',
+    secondary: { to: '/services#presence-digitale', label: 'Découvrir ce pôle' },
   },
   {
     id: 'branding',
-    title: 'Une marque claire, des contenus qui donnent envie.',
-    text: 'Identité visuelle, design, photo et vidéo pour raconter votre marque avec justesse.',
-    image: '/assets/photos/aboutUs.jpeg',
-    focus: '50% 22%',
-    secondary: { to: '/a-propos', label: 'Qui sommes-nous' },
+    title: 'Une identité que l\'on reconnaît au premier regard.',
+    text: 'Logo, charte graphique et supports de communication, pour une marque cohérente partout où on la croise.',
+    image: '/assets/illustrations/branding.webp',
+    focus: '50% 25%',
+    secondary: { to: '/services#branding', label: 'Découvrir ce pôle' },
+  },
+  {
+    id: 'publicite',
+    title: 'Votre message, là où les gens vivent.',
+    text: 'Campagnes, affichage et activation terrain : nous allons à la rencontre de votre public, jusque dans la rue.',
+    image: '/assets/illustrations/publicite.webp',
+    focus: '50% 25%',
+    secondary: { to: '/services#publicite', label: 'Découvrir ce pôle' },
   },
 ];
+
+// Présentation, juste après le bandeau des métiers.
+export const PRESENTATION = {
+  title: 'Le terrain nous a appris à parler aux gens',
+  paragraphs: [
+    "Blendbloc est née sur le terrain, dans les tribunes, les salles de cérémonie et les rues de Ouagadougou. Nous y avons appris une chose simple : un public ne se décrète pas, il se gagne, avec un message juste et une exécution sans fausse note.",
+    "Cette exigence nous suit sur chaque projet, qu'il s'agisse d'un événement, d'un logo, d'une campagne ou d'une application. Six métiers sous un même toit, une seule équipe à vos côtés, et un résultat dont vous pouvez être fier.",
+  ],
+};
+
+// Appel à l'action, avant le pied de page.
+export const INVITATION = {
+  title: 'Vous avez un projet ? Racontez-le-nous.',
+  text: "Une idée précise ou une simple envie de mieux faire suffit pour commencer. Nous vous écoutons, nous vous posons les bonnes questions et nous vous répondons sous 24 h.",
+};
 
 // Les trois mots de la signature, dans l'ordre réel du travail.
 export const DEMARCHE = {
   title: 'Notre démarche',
-  intro: "Connecter, Captiver, Convertir : notre signature décrit aussi l'ordre dans lequel nous travaillons, sur chaque projet.",
+  intro: "Connecter, Captiver, Convertir : ces trois mots sont notre signature. Ce sont aussi les trois temps de chaque projet que vous nous confiez.",
   steps: [
     {
       title: 'Connecter',
-      text: 'Nous commençons par votre public : qui il est, où le trouver, par quels canaux et à quel moment lui parler.',
+      text: 'Avant de créer, nous écoutons. Qui est votre public, où le trouver, qu\'attend-il de vous ? Les réponses décident du message, du canal et du moment.',
     },
     {
       title: 'Captiver',
-      text: "Contenus, campagnes et expériences sur le terrain retiennent l'attention et donnent envie d'aller plus loin.",
+      text: "Une image forte, une phrase juste, une rencontre sur le terrain : nous créons ce qui arrête le regard et donne envie d'en savoir plus.",
     },
     {
       title: 'Convertir',
-      text: "L'intérêt devient un résultat concret : des clients, des étudiants inscrits ou des partenaires qui restent.",
+      text: "L'attention n'a de valeur que si elle mène quelque part. Nous la transformons en clients, en inscriptions et en partenaires qui restent.",
     },
   ],
 };
@@ -84,10 +99,10 @@ export const CHIFFRES = [
 
 // Page À propos : ce qui fait la différence.
 export const DIFFERENCES = [
-  { title: 'Les publics jeunes et étudiants', text: 'Nous connaissons leurs codes, leurs canaux et ce qui les fait se déplacer.' },
-  { title: 'Le terrain et le digital, ensemble', text: "La même équipe mène l'événement et la campagne en ligne qui l'accompagne." },
-  { title: 'Une mobilisation rapide', text: 'Nous savons réunir un public, des partenaires et des équipes dans des délais courts.' },
-  { title: 'Des résultats mesurables', text: 'Nous fixons des objectifs clairs et suivons ce que chaque action rapporte.' },
-  { title: "De la stratégie à l'exécution", text: 'Un seul interlocuteur pense votre projet et le mène jusqu\'au bout.' },
-  { title: 'Une présence locale', text: 'Nous intervenons dans plusieurs villes du Burkina Faso.' },
+  { title: 'Les publics jeunes et étudiants', text: 'Nous connaissons leurs codes et leurs canaux, et nous savons ce qui les fait se déplacer.' },
+  { title: 'Le terrain et le digital, ensemble', text: "Ce qui se passe dans la salle se prolonge en ligne, avec la même équipe et le même message." },
+  { title: 'Une mobilisation rapide', text: 'Public, partenaires, équipes : nous savons réunir les bonnes personnes, même quand le temps presse.' },
+  { title: 'Des résultats mesurables', text: 'Nous fixons des objectifs clairs dès le départ, puis nous regardons avec vous ce que chaque action rapporte.' },
+  { title: "De la stratégie à l'exécution", text: 'Celui qui pense votre projet est aussi celui qui le mène jusqu\'au bout. Rien ne se perd en route.' },
+  { title: 'Une présence locale', text: 'Nous travaillons dans plusieurs villes du Burkina Faso, au plus près de ceux à qui vous parlez.' },
 ];

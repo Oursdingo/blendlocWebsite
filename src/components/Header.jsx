@@ -139,7 +139,7 @@ export function Header() {
                       className="sub-toggle"
                       aria-expanded={subOpen}
                       aria-controls="sous-menu-services"
-                      aria-label="Afficher les quatre pôles"
+                      aria-label="Afficher les six pôles"
                       onClick={() => setSubOpen((open) => !open)}
                     >
                       <ChevronDown size={16} aria-hidden="true" />

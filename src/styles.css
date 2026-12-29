@@ -247,7 +247,7 @@ main:focus { outline: none; }
 
 @media (min-width: 640px) {
   .hero { height: clamp(560px, calc(100svh - var(--topbar-h) - var(--header-h)), 760px); }
-  .hero { --overlap: 80px; }
+  .hero { --overlap: 0px; }
   .slide-media::after {
     background: linear-gradient(90deg, rgba(14, 12, 10, 0.84) 0%, rgba(14, 12, 10, 0.62) 40%, rgba(14, 12, 10, 0.2) 75%, rgba(14, 12, 10, 0.08) 100%);
   }
@@ -256,42 +256,38 @@ main:focus { outline: none; }
 }
 
 @media (min-width: 1100px) {
-  .hero { --overlap: 140px; height: clamp(600px, calc(100svh - var(--topbar-h) - var(--header-h) - 60px), 780px); }
+  .hero { height: clamp(560px, calc(100svh - var(--topbar-h) - var(--header-h)), 780px); }
 }
 
-/* ---------- Bandeau des métiers, à cheval sur le carrousel ---------- */
-.metiers { position: relative; z-index: 2; }
-.metiers-grid { display: grid; grid-template-columns: 1fr; background: var(--white); }
-.metier { position: relative; display: flex; gap: 16px; padding: 18px 0; }
-.metier + .metier { border-top: 1px solid var(--line); }
-.metier-img { flex: none; width: 104px; height: 104px; overflow: hidden; background: var(--paper); }
-.metier-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
-.metier:hover .metier-img img { transform: scale(1.04); }
-.metier-body { display: flex; flex-direction: column; flex: 1; }
-.metier-title { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
-.metier-title a:hover { color: var(--gold-ink); }
-.metier-body p { margin-top: 6px; font-size: 14.5px; line-height: 1.55; color: var(--mute); }
-.metier-rule { display: block; width: 26px; height: 2px; margin-top: auto; background: var(--gold); transition: width 0.3s ease; }
-.metier-body p + .metier-rule { margin-top: 14px; }
-.metier:hover .metier-rule { width: 64px; }
+/* ---------- Nos métiers, en onglets ---------- */
+.metiers { padding-bottom: 0; }
+.metiers-tabs { margin: 22px 0 32px; }
+.metiers-panels { display: grid; }
+.metier { grid-area: 1 / 1; display: grid; gap: 26px; align-content: start; opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0s linear 0.3s; }
+.metier.is-active { opacity: 1; visibility: inherit; transition: opacity 0.3s ease; }
+.metier-img { aspect-ratio: 3 / 2; overflow: hidden; background: var(--paper); }
+.metier-img img { width: 100%; height: 100%; object-fit: cover; }
+.metier-title { font-size: clamp(22px, 1vw + 16px, 30px); line-height: 1.2; }
+.metier-body .lead { margin-top: 12px; }
+.metier-body .ticks { margin: 20px 0 24px; }
 
-@media (min-width: 640px) {
-  .metiers { margin-top: -80px; }
-  .metiers-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .metier { flex-direction: column; gap: 0; padding: 0; }
-  .metier + .metier { border-top: 0; }
-  .metier:nth-child(even) { border-left: 1px solid var(--line); }
-  .metier:nth-child(n + 3) { border-top: 1px solid var(--line); }
-  .metier-img { width: 100%; height: 150px; }
-  .metier-body { padding: 22px 24px 26px; }
+@media (min-width: 900px) {
+  .metiers-tabs { justify-content: space-between; margin-bottom: 40px; }
+  .metier { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(36px, 4.5vw, 68px); align-items: center; }
 }
 
-@media (min-width: 1100px) {
-  .metiers { margin-top: -140px; }
-  .metiers-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .metier:nth-child(n) { border-top: 0; border-left: 1px solid var(--line); }
-  .metier:first-child { border-left: 0; }
-  .metier-img { height: 160px; }
+/* ---------- Présentation et invitation ---------- */
+.presentation-in { display: grid; gap: 20px; }
+.presentation-text { max-width: 680px; }
+.presentation-text .lead + .lead { margin-top: 16px; }
+.presentation-text .link { margin-top: 26px; }
+.invitation { padding: clamp(48px, 6vw, 76px) 0; }
+.invitation-in { display: grid; gap: 28px; justify-items: start; align-items: center; }
+.invitation .lead { max-width: 660px; }
+
+@media (min-width: 900px) {
+  .presentation-in { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: clamp(40px, 6vw, 96px); }
+  .invitation-in { grid-template-columns: minmax(0, 1fr) auto; gap: 56px; }
 }
 
 /* ---------- Notre démarche ---------- */
@@ -311,9 +307,6 @@ main:focus { outline: none; }
   .demarche-media { aspect-ratio: auto; min-height: 600px; }
   .demarche-body { padding: 88px var(--gutter) 88px clamp(40px, 5vw, 88px); }
 }
-
-/* La démarche suit directement le bandeau des métiers : un peu d'air entre les deux. */
-.metiers + [data-intro-rest] > .demarche:first-child { margin-top: clamp(40px, 6vw, 80px); }
 
 /* ---------- Les chiffres ---------- */
 .chiffres-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 36px; }
@@ -427,6 +420,8 @@ main:focus { outline: none; }
 .anchors li { border-color: var(--line); border-style: solid; border-width: 0; }
 .anchors li:nth-child(even) { border-left-width: 1px; }
 .anchors li:nth-child(n + 3) { border-top-width: 1px; }
+.anchors li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.services-intro .lead { max-width: 760px; }
 .anchors a {
   position: relative; display: flex; align-items: center; min-height: 68px; padding: 14px 18px 18px;
   font-size: 14.5px; font-weight: 700; line-height: 1.35; color: var(--ink); transition: background-color 0.2s ease;
@@ -447,6 +442,12 @@ main:focus { outline: none; }
 .service-examples a { color: var(--gold-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .service-examples a:hover { color: var(--ink); }
 
+.offers { margin: 10px 0 28px; }
+.offers li { position: relative; padding: 14px 0 14px 26px; border-top: 1px solid var(--line); }
+.offers li::before { content: ""; position: absolute; left: 0; top: 25px; width: 14px; height: 2px; background: var(--gold); }
+.offer-title { font-size: 15.5px; font-weight: 700; line-height: 1.45; letter-spacing: 0; }
+.offers p { margin-top: 3px; font-size: 14.5px; line-height: 1.6; color: var(--mute); }
+
 .ticks { display: grid; grid-template-columns: 1fr; margin: 10px 0 28px; }
 .ticks li {
   position: relative; padding: 11px 0 11px 26px; border-top: 1px solid var(--line);
@@ -460,8 +461,8 @@ main:focus { outline: none; }
 }
 
 @media (min-width: 900px) {
-  .services-intro-in { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 56px; }
-  .anchors ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .anchors li:last-child:nth-child(odd) { grid-column: auto; }
+  .anchors ul { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .anchors li:nth-child(n) { border-top-width: 0; border-left-width: 1px; }
   .anchors li:first-child { border-left-width: 0; }
   .service-in { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 5vw, 80px); }

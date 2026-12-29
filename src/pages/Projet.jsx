@@ -41,8 +41,8 @@ export default function Projet({ slug }) {
             <aside className="projet-facts" aria-label="En bref">
               <dl>
                 {projet.client && (<><dt>Client</dt><dd>{projet.client}</dd></>)}
-                <dt>Service</dt>
-                <dd><Link to={`/services#${service.id}`}>{service.name}</Link></dd>
+                {projet.type !== service?.label && (<><dt>Projet</dt><dd>{projet.type}</dd></>)}
+                {service && (<><dt>Pôle</dt><dd><Link to={`/services#${service.id}`}>{service.label}</Link></dd></>)}
                 <dt>Domaine</dt>
                 <dd><Link to={`/realisations?domaine=${domaine.id}`}>{domaine.name}</Link></dd>
                 <dt>Lieu</dt>
@@ -50,7 +50,7 @@ export default function Projet({ slug }) {
                 <dt>Année</dt>
                 <dd>{projet.year}</dd>
               </dl>
-              <Link to={`/contact?besoin=${service.id}`} className="btn btn-gold">Un projet similaire ? Parlons-en</Link>
+              <Link to={`/contact?besoin=${service ? service.id : 'devis'}`} className="btn btn-gold">Un projet similaire ? Parlons-en</Link>
             </aside>
           </div>
           <div className="container">

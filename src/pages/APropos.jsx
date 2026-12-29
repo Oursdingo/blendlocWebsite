@@ -5,6 +5,7 @@ import React from 'react';
 import { Link, usePageTitle } from '../lib/router.jsx';
 import { PageBanner } from '../components/PageBanner.jsx';
 import { Demarche } from '../components/Demarche.jsx';
+import { Invitation } from '../components/Invitation.jsx';
 import { DIFFERENCES } from '../data/accueil.js';
 
 export default function APropos() {
@@ -12,7 +13,7 @@ export default function APropos() {
   return (
     <>
       <PageBanner title="À propos" image="/assets/photos/evenementiel.jpeg" focus="50% 55%">
-        Une agence marketing et événementielle née sur le terrain, à Ouagadougou.
+        Une équipe de Ouagadougou qui prend votre image aussi au sérieux que vous.
       </PageBanner>
 
       <div data-intro-rest>
@@ -21,14 +22,14 @@ export default function APropos() {
             <div className="split-body">
               <h2 id="presentation-titre" className="h2">Une agence née sur le terrain</h2>
               <p className="lead">
-                Blendbloc est une agence marketing et événementielle. Nous relions le digital et
-                l'expérience réelle pour transformer les audiences en communautés actives et en
-                résultats mesurables.
+                Avant les écrans, il y a eu les tournois, les cérémonies et les rencontres. C'est là que
+                nous avons appris à réunir des gens, à tenir un délai et à soigner chaque détail.
               </p>
               <p>
-                Nous accompagnons les entreprises, les institutions et les organisations qui veulent
-                attirer, engager et convertir leurs publics, à Ouagadougou et dans plusieurs villes du
-                Burkina Faso.
+                Aujourd'hui, Blendbloc met cette rigueur au service des entreprises, des institutions et
+                des organisations, à Ouagadougou et dans plusieurs villes du Burkina Faso. Nous relions
+                le digital et l'expérience réelle, pour que votre public vous voie, vous écoute et vous
+                fasse confiance.
               </p>
             </div>
             <div className="split-media">
@@ -43,11 +44,11 @@ export default function APropos() {
           <div className="container split is-reversed">
             <div className="split-body">
               <h2 id="equipe-titre" className="h2">L'équipe</h2>
-              <p className="lead">Quatre pôles, une seule équipe.</p>
+              <p className="lead">Des regards différents, une même exigence.</p>
               <p>
-                Marketing, digital, événementiel et branding travaillent côte à côte sur chaque
-                projet. Chaque pôle peut être mobilisé seul ou combiné, et vous gardez un seul
-                interlocuteur, de la stratégie au terrain.
+                Événementiel, communication, design, image, publicité et développement travaillent côte à côte. Une
+                idée passe d'un métier à l'autre sans perdre son sens, et vous gardez un seul
+                interlocuteur du premier échange à la livraison.
               </p>
               <Link to="/contact" className="link">Rencontrer l'équipe</Link>
             </div>
@@ -71,6 +72,8 @@ export default function APropos() {
             </ul>
           </div>
         </section>
+
+        <Invitation alt={false} />
       </div>
     </>
   );
